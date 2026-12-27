@@ -1,0 +1,48 @@
+name: Run tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest (labs 3-6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run Lab 3 UI tests
+        working-directory: labs/lab3
+        run: pytest -q
+
+      - name: Run Lab 4 Page Object tests
+        working-directory: labs/lab4
+        run: pytest -q
+
+      - name: Run Lab 5 REST API tests
+        working-directory: labs/lab5
+        run: pytest -q
+
+      - name: Run Lab 6 unit tests
+        working-directory: labs/lab6
+        run: pytest -q

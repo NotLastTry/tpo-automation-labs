@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Учебный портал</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="backdrop" aria-hidden="true">
+        <span class="blob blob--one"></span>
+        <span class="blob blob--two"></span>
+    </div>
+
+    <main class="page">
+        <section class="card" id="login-card" aria-labelledby="login-title">
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">ТПО</span>
+                <span class="brand__name">Учебный портал</span>
+            </div>
+
+            <h1 id="login-title">Вход в личный кабинет</h1>
+            <p class="subtitle">
+                Демонстрационный стенд для UI-автотестов. Используйте логин
+                <code>student</code> и пароль <code>Password123!</code>.
+            </p>
+
+            <form id="login-form" class="form" novalidate>
+                <div class="field">
+                    <label for="username">Логин</label>
+                    <input id="username" name="username" type="text"
+                           autocomplete="username" placeholder="Введите логин">
+                    <span class="field__error" id="username-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <input id="password" name="password" type="password"
+                           autocomplete="current-password" placeholder="Введите пароль">
+                    <span class="field__error" id="password-error" aria-live="polite"></span>
+                </div>
+
+                <p class="form-error" id="error-message" role="alert" hidden></p>
+
+                <button class="button button--primary" id="login-button" type="submit">
+                    Войти
+                </button>
+            </form>
+
+            <p class="footnote">Локальный стенд · данные не отправляются по сети</p>
+        </section>
+
+        <section class="card card--dashboard" id="dashboard" aria-labelledby="dashboard-title" hidden>
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">ТПО</span>
+                <span class="brand__name">Учебный портал</span>
+            </div>
+
+            <h1 id="dashboard-title">Личный кабинет</h1>
+            <p class="welcome">
+                Добро пожаловать, <strong id="user-name">студент</strong>!
+            </p>
+
+            <div class="stats">
+                <article class="stat">
+                    <span class="stat__value">4</span>
+                    <span class="stat__label">лабораторные в работе</span>
+                </article>
+                <article class="stat">
+                    <span class="stat__value">3/4</span>
+                    <span class="stat__label">задания выполнено</span>
+                </article>
+                <article class="stat">
+                    <span class="stat__value">100%</span>
+                    <span class="stat__label">автотестов пройдено</span>
+                </article>
+            </div>
+
+            <p class="success-note" id="welcome-message">
+                Вход выполнен успешно. Это состояние используется в автотесте
+                как доказательство авторизации.
+            </p>
+
+            <button class="button button--secondary" id="logout-button" type="button">
+                Выйти
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свяжитесь с нами — контактная форма</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card__header">
+        <p class="brand">Мосполитех · Служба поддержки</p>
+        <h1 id="form-title">Свяжитесь с нами</h1>
+        <p class="subtitle">
+          Заполните форму — ответим на указанный e-mail в течение рабочего дня.
+          Поля, отмеченные звёздочкой, обязательны.
+        </p>
+      </header>
+
+      <form id="contact-form" class="form" novalidate data-testid="contact-form">
+        <div class="field" data-field="name">
+          <label for="name">Имя <span class="required" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name"
+                 placeholder="Анна Смирнова" aria-describedby="name-error"
+                 data-testid="name-input">
+          <p class="field__error" id="name-error" data-testid="name-error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">E-mail <span class="required" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 placeholder="anna.smirnova@example.ru" aria-describedby="email-error"
+                 data-testid="email-input">
+          <p class="field__error" id="email-error" data-testid="email-error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="phone">Телефон <span class="required" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"
+                 placeholder="+7 (999) 123-45-67" aria-describedby="phone-error"
+                 data-testid="phone-input">
+          <p class="field__error" id="phone-error" data-testid="phone-error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="topic">
+          <label for="topic">Тема обращения <span class="required" aria-hidden="true">*</span></label>
+          <select id="topic" name="topic" aria-describedby="topic-error" data-testid="topic-select">
+            <option value="">Выберите тему</option>
+            <option value="order">Оформление заказа</option>
+            <option value="delivery">Доставка</option>
+            <option value="return">Возврат и обмен</option>
+            <option value="other">Другое</option>
+          </select>
+          <p class="field__error" id="topic-error" data-testid="topic-error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="message">
+          <label for="message">Сообщение <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="4"
+                    placeholder="Опишите вопрос: от 10 до 500 символов"
+                    aria-describedby="message-error message-counter"
+                    data-testid="message-input"></textarea>
+          <p class="field__hint" id="message-counter" data-testid="message-counter">0 / 500</p>
+          <p class="field__error" id="message-error" data-testid="message-error" role="alert"></p>
+        </div>
+
+        <div class="field field--checkbox" data-field="consent">
+          <label class="checkbox" for="consent">
+            <input id="consent" name="consent" type="checkbox"
+                   aria-describedby="consent-error" data-testid="consent-checkbox">
+            <span>Согласен(а) на обработку персональных данных <span class="required" aria-hidden="true">*</span></span>
+          </label>
+          <p class="field__error" id="consent-error" data-testid="consent-error" role="alert"></p>
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary" data-testid="submit-button">Отправить обращение</button>
+          <button type="reset" class="btn btn--ghost" data-testid="reset-button">Очистить</button>
+        </div>
+      </form>
+
+      <div class="success" id="success-message" data-testid="success-message" role="status" hidden>
+        <div class="success__icon" aria-hidden="true">✓</div>
+        <h2>Спасибо! Ваше обращение № <span data-testid="request-number">00000</span> принято.</h2>
+        <p>Мы ответим на указанный e-mail в течение рабочего дня.</p>
+        <button type="button" class="btn btn--ghost" id="new-request" data-testid="new-request-button">
+          Отправить ещё одно обращение
+        </button>
+      </div>
+    </section>
+
+    <footer class="page__footer">
+      Демонстрационная форма для лабораторной работы № 4 по дисциплине «Тестирование программного обеспечения»
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
